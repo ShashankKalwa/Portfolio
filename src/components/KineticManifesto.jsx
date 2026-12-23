@@ -1,5 +1,7 @@
 import React from 'react';
 import { Terminal } from 'lucide-react';
+import DecryptedText from './reactbits/DecryptedText';
+import ScrollReveal from './reactbits/ScrollReveal';
 
 export default function KineticManifesto() {
   return (
@@ -9,16 +11,31 @@ export default function KineticManifesto() {
       <div className="relative z-10 max-w-6xl mx-auto flex flex-col items-start gap-8">
         <div className="flex items-center gap-2.5 font-mono text-xs text-[#C8705D] tracking-widest uppercase bg-white/80 border border-black/10 px-4 py-2 rounded-full shadow-sm">
           <Terminal className="w-4 h-4 text-[#C8705D]" />
-          <span>Design Philosophy</span>
+          <DecryptedText
+            text="Design Philosophy"
+            animateOn="view"
+            sequential
+            speed={35}
+            maxIterations={10}
+          />
         </div>
 
-        <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-space font-bold leading-[1.15] tracking-tight text-[#18181B] uppercase">
+        <ScrollReveal
+          enableBlur={true}
+          baseOpacity={0.15}
+          baseRotation={1.5}
+          blurStrength={3}
+          mode="enter"
+          duration={0.8}
+          containerClassName="!my-0"
+          textClassName="!text-2xl sm:!text-4xl md:!text-5xl lg:!text-6xl font-space !font-bold !leading-[1.15] tracking-tight text-[#18181B] uppercase"
+        >
           I don&apos;t just build applications. <br className="hidden sm:inline" />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C8705D] via-[#914233] to-[#4338CA] select-none">
             I engineer practical systems
           </span>{' '}
           where strong CS fundamentals meet clean, scalable interfaces.
-        </h2>
+        </ScrollReveal>
 
         <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 pt-8 border-t border-black/10 font-mono text-xs">
           <div>

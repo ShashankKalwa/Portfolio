@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Minus, ArrowUpRight } from 'lucide-react';
+import DecryptedText from './reactbits/DecryptedText';
 
 export default function ServicesAccordion() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -72,7 +73,13 @@ export default function ServicesAccordion() {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#C8705D] tracking-widest uppercase mb-2">
               <span className="w-2 h-2 rounded-full bg-[#C8705D]" />
-              <span>04 / Capabilities</span>
+              <DecryptedText
+                text="04 / Capabilities"
+                animateOn="view"
+                sequential
+                speed={35}
+                maxIterations={10}
+              />
             </div>
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-space font-bold uppercase tracking-tight text-[#18181B]">
               Services &amp; Offerings
@@ -96,6 +103,10 @@ export default function ServicesAccordion() {
                 }`}
               >
                 <button
+                  type="button"
+                  id={`service-trigger-${item.id}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`service-panel-${item.id}`}
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                   className="w-full py-5 sm:py-7 px-3 sm:px-6 flex items-center justify-between gap-4 text-left select-none"
                 >
@@ -108,13 +119,18 @@ export default function ServicesAccordion() {
                     </h3>
                   </div>
 
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-black/15 bg-white flex items-center justify-center flex-shrink-0 text-[#18181B] shadow-sm">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-black/15 bg-white flex items-center justify-center flex-shrink-0 text-[#18181B] shadow-sm" aria-hidden="true">
                     {isOpen ? <Minus className="w-4 h-4 text-[#C8705D]" /> : <Plus className="w-4 h-4" />}
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-3 sm:px-6 pb-7 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 border-t border-black/10">
+                  <div
+                    id={`service-panel-${item.id}`}
+                    role="region"
+                    aria-labelledby={`service-trigger-${item.id}`}
+                    className="px-3 sm:px-6 pb-7 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 border-t border-black/10"
+                  >
                     <div className="lg:col-span-6 flex flex-col gap-4">
                       <p className="text-sm sm:text-base text-zinc-700 font-sans leading-relaxed">
                         {item.summary}

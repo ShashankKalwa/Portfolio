@@ -15,8 +15,8 @@
   }
 }
 
-/* Hide default OS pointer on mouse/trackpad devices so only the custom dot cursor shows */
-@media (pointer: fine) {
+/* Hide default OS pointer on mouse/trackpad devices when motion isn't reduced */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html,
   body,
   *,
@@ -24,6 +24,19 @@
   *::after {
     cursor: none !important;
   }
+}
+
+/* High-contrast visible keyboard focus across both light (#EDE7DF) and dark sections */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid #22D3EE;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #18181B;
 }
 
 /* 3D Extrusion Shadows for Syne Headline */
@@ -122,6 +135,23 @@
   width: max-content;
   animation: marqueeScrollReverse 38s linear infinite;
   will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee,
+  .animate-marquee-slow-reverse {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
 }
 
 /* Custom Scrollbar */

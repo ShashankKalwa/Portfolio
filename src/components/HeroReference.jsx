@@ -1,11 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Github, Linkedin, Mail, Globe, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin, Mail, Globe, ArrowUpRight, Download } from 'lucide-react';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 
 export default function HeroReference() {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const containerRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setMousePos({ x: 0, y: 0 });
+      return undefined;
+    }
+
     const handleMouseMove = (e) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
@@ -30,12 +37,12 @@ export default function HeroReference() {
         el.removeEventListener('mouseleave', handleMouseLeave);
       }
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
   // Multi-plane 3D mouse parallax transforms
-  const rotX = -mousePos.y * 7;
-  const rotY = mousePos.x * 9;
-  const rotZ = -2.5 + mousePos.x * 1.5;
+  const rotX = prefersReducedMotion ? 0 : -mousePos.y * 7;
+  const rotY = prefersReducedMotion ? 0 : mousePos.x * 9;
+  const rotZ = prefersReducedMotion ? -2.5 : -2.5 + mousePos.x * 1.5;
 
   const marqueeItems = [0, 1, 2, 3];
 
@@ -56,17 +63,22 @@ export default function HeroReference() {
       <div className="relative flex-1 flex items-end justify-center w-full max-w-7xl mx-auto overflow-visible">
         {/* LAYER 0 (Deepest Plane): Oversized Layered Background Typography with Inverse 3D Parallax */}
         <div
-          className="absolute inset-y-0 -inset-x-[8vw] flex flex-col justify-center gap-3 sm:gap-5 pointer-events-none z-0 preserve-3d transition-transform duration-300 ease-out"
+          aria-hidden="true"
+          className={`absolute inset-y-0 -inset-x-[8vw] flex flex-col justify-center gap-3 sm:gap-5 pointer-events-none z-0 preserve-3d ${
+            prefersReducedMotion ? '' : 'transition-transform duration-300 ease-out'
+          }`}
           style={{
-            transform: `translate3d(${-mousePos.x * 24}px, ${-mousePos.y * 14}px, -80px) rotateX(${rotX * 0.55}deg) rotateY(${rotY * 0.55}deg)`,
+            transform: prefersReducedMotion
+              ? 'translate3d(0px, 0px, -80px)'
+              : `translate3d(${-mousePos.x * 24}px, ${-mousePos.y * 14}px, -80px) rotateX(${rotX * 0.55}deg) rotateY(${rotY * 0.55}deg)`,
           }}
         >
           {/* Upper Oversized Outlined Counter-Scrolling Marquee */}
           <div className="w-full overflow-hidden opacity-90">
-            <div className="animate-marquee-slow-reverse items-center">
-              {[0, 1].map((dup) => (
+            <div className={prefersReducedMotion ? 'flex justify-center items-center' : 'animate-marquee-slow-reverse items-center'}>
+              {(prefersReducedMotion ? [0] : [0, 1]).map((dup) => (
                 <div key={dup} className="flex shrink-0 items-center gap-8 sm:gap-14 pr-8 sm:pr-14">
-                  {marqueeItems.map((i) => (
+                  {(prefersReducedMotion ? [0, 1] : marqueeItems).map((i) => (
                     <span
                       key={i}
                       className="font-syne font-extrabold text-[17vw] sm:text-[14vw] md:text-[12vw] lg:text-[160px] leading-none tracking-tighter uppercase whitespace-nowrap text-outline-dark"
@@ -81,10 +93,10 @@ export default function HeroReference() {
 
           {/* Lower Oversized Ghosted Background Layer */}
           <div className="w-full overflow-hidden">
-            <div className="animate-marquee items-center">
-              {[0, 1].map((dup) => (
+            <div className={prefersReducedMotion ? 'flex justify-center items-center' : 'animate-marquee items-center'}>
+              {(prefersReducedMotion ? [0] : [0, 1]).map((dup) => (
                 <div key={dup} className="flex shrink-0 items-center gap-8 sm:gap-14 pr-8 sm:pr-14">
-                  {marqueeItems.map((i) => (
+                  {(prefersReducedMotion ? [0, 1] : marqueeItems).map((i) => (
                     <span
                       key={i}
                       className="font-syne font-extrabold text-[18vw] sm:text-[15vw] md:text-[13vw] lg:text-[175px] leading-none tracking-tighter uppercase whitespace-nowrap text-[#C8705D]/[0.09]"
@@ -100,16 +112,21 @@ export default function HeroReference() {
 
         {/* LAYER 1 (Mid-Plane): Interactive 3D Name Marquee */}
         <div
-          className="absolute left-1/2 bottom-[155px] sm:bottom-[195px] md:bottom-[235px] lg:bottom-[265px] xl:bottom-[295px] flex items-center w-[115vw] pointer-events-none z-10 preserve-3d transition-transform duration-200 ease-out"
+          aria-hidden="true"
+          className={`absolute left-1/2 bottom-[155px] sm:bottom-[195px] md:bottom-[235px] lg:bottom-[265px] xl:bottom-[295px] flex items-center w-[115vw] pointer-events-none z-10 preserve-3d ${
+            prefersReducedMotion ? '' : 'transition-transform duration-200 ease-out'
+          }`}
           style={{
-            transform: `translateX(-50%) translate3d(${-mousePos.x * 8}px, ${-mousePos.y * 6}px, 0px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`,
+            transform: prefersReducedMotion
+              ? `translateX(-50%) rotateZ(${rotZ}deg)`
+              : `translateX(-50%) translate3d(${-mousePos.x * 8}px, ${-mousePos.y * 6}px, 0px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`,
           }}
         >
           <div className="w-full overflow-hidden py-4">
-            <div className="animate-marquee items-center">
-              {[0, 1].map((dup) => (
+            <div className={prefersReducedMotion ? 'flex justify-center items-center' : 'animate-marquee items-center'}>
+              {(prefersReducedMotion ? [0] : [0, 1]).map((dup) => (
                 <div key={dup} className="flex shrink-0 items-center gap-6 sm:gap-10 md:gap-12 pr-6 sm:pr-10 md:pr-12">
-                  {marqueeItems.map((i) => (
+                  {(prefersReducedMotion ? [0] : marqueeItems).map((i) => (
                     <div key={i} className="flex items-center gap-4 sm:gap-6 md:gap-8">
                       <span className="font-syne font-extrabold text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[88px] xl:text-[104px] leading-none tracking-tighter text-3d-terracotta uppercase whitespace-nowrap">
                         SHASHANK
@@ -129,12 +146,17 @@ export default function HeroReference() {
         {/* LAYER 2 (Foreground Plane): Strictly Centered Baseline Portrait with Forward 3D Parallax */}
         <div className="relative z-20 flex items-end justify-center w-full pointer-events-none">
           <img
-            src="/hero-portrait.png"
+            src="/hero-portrait.webp"
             alt="Shashank Kalwa"
+            width={547}
+            height={1002}
+            fetchpriority="high"
             className="h-[340px] sm:h-[410px] md:h-[520px] lg:h-[580px] xl:h-[640px] max-h-[64vh] md:max-h-[71vh] w-auto object-contain object-bottom drop-shadow-[0_22px_40px_rgba(0,0,0,0.28)]"
             style={{
-              transform: `translate3d(${mousePos.x * 16}px, ${mousePos.y * 6}px, 50px)`,
-              transition: 'transform 0.15s ease-out',
+              transform: prefersReducedMotion
+                ? 'none'
+                : `translate3d(${mousePos.x * 16}px, ${mousePos.y * 6}px, 50px)`,
+              transition: prefersReducedMotion ? 'none' : 'transform 0.15s ease-out',
             }}
           />
         </div>
@@ -162,7 +184,7 @@ export default function HeroReference() {
           <div className="flex items-center gap-1.5 sm:gap-2">
             {[
               { icon: Github, href: 'https://github.com/ShashankKalwa', label: 'GitHub' },
-              { icon: Linkedin, href: 'https://linkedin.com/in/shashankkalwa', label: 'LinkedIn' },
+              { icon: Linkedin, href: 'https://www.linkedin.com/in/shashank-kalwa/', label: 'LinkedIn' },
               { icon: Mail, href: 'mailto:shashankkalwa2005@gmail.com', label: 'Email' },
               { icon: Globe, href: '#work', label: 'Work' },
             ].map((item) => {
@@ -182,13 +204,23 @@ export default function HeroReference() {
             })}
           </div>
 
-          <a
-            href="#contact"
-            className="group px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#18181B] text-white font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase flex items-center gap-2 hover:bg-[#C8705D] transition-all duration-200 shadow-[0_10px_25px_rgba(24,24,27,0.2)]"
-          >
-            LET&apos;S COLLABORATE
-            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href="/resume.pdf"
+              download="Shashank_Kalwa_Resume.pdf"
+              className="px-4 py-2.5 sm:py-3 rounded-full border border-black/20 bg-white/60 text-[#18181B] font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase flex items-center gap-1.5 hover:bg-white transition-all duration-200"
+            >
+              <Download className="w-3.5 h-3.5" />
+              RÉSUMÉ
+            </a>
+            <a
+              href="#contact"
+              className="group px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#18181B] text-white font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase flex items-center gap-2 hover:bg-[#C8705D] transition-all duration-200 shadow-[0_10px_25px_rgba(24,24,27,0.2)]"
+            >
+              LET&apos;S COLLABORATE
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

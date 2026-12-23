@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Server, Database, Monitor, Cloud, Sparkles, Cpu } from 'lucide-react';
+import SpotlightCard from './reactbits/SpotlightCard';
+import DecryptedText from './reactbits/DecryptedText';
 
 export default function ArchitectureStack() {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -89,7 +91,13 @@ export default function ArchitectureStack() {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#C8705D] tracking-widest uppercase mb-2">
               <Cpu className="w-4 h-4 text-[#C8705D]" />
-              <span>03 / Technical Stack</span>
+              <DecryptedText
+                text="03 / Technical Stack"
+                animateOn="view"
+                sequential
+                speed={35}
+                maxIterations={10}
+              />
             </div>
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-space font-bold uppercase tracking-tight text-[#18181B]">
               Tech Matrix
@@ -97,7 +105,7 @@ export default function ArchitectureStack() {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter technical stack by category">
             {[
               { id: 'all', label: 'All' },
               { id: 'languages', label: 'Languages' },
@@ -108,6 +116,8 @@ export default function ArchitectureStack() {
             ].map((cat) => (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={activeCategory === cat.id}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`font-mono text-xs px-3.5 py-1.5 rounded-full transition-all ${
                   activeCategory === cat.id
@@ -158,9 +168,18 @@ export default function ArchitectureStack() {
                 {/* Skill Cards Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {group.skills.map((skill) => (
-                    <div
+                    <SpotlightCard
                       key={skill.name}
-                      className="group p-4 sm:p-5 rounded-2xl bg-[#EDE7DF]/65 border border-black/10 hover:border-black/30 hover:bg-white transition-all duration-200 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5"
+                      theme="light"
+                      spotlightColor={group.accent}
+                      intensity={0.38}
+                      borderGlow={0.85}
+                      spotlightSize={190}
+                      className="group !p-4 sm:!p-5 !rounded-2xl border border-black/10 hover:border-black/25 transition-all duration-200 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5"
+                      style={{
+                        '--spotlight-card-surface': 'rgba(237, 231, 223, 0.72)',
+                        '--spotlight-card-shadow': '0 8px 24px -16px rgba(24, 24, 27, 0.14)',
+                      }}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-space font-bold text-base text-[#18181B]">
@@ -180,7 +199,7 @@ export default function ArchitectureStack() {
                       <p className="font-sans text-xs text-zinc-600 leading-relaxed">
                         {skill.desc}
                       </p>
-                    </div>
+                    </SpotlightCard>
                   ))}
                 </div>
               </div>

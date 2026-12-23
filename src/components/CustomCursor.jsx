@@ -1,13 +1,15 @@
 import React, { useEffect, useState, useRef } from 'react';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 
 export default function CustomCursor() {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const dotRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Only enable on pointer-fine devices (desktop)
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+    // Only enable on pointer-fine devices when reduced motion is off
+    if (prefersReducedMotion || window.matchMedia('(pointer: coarse)').matches) return undefined;
 
     let mouseX = -100;
     let mouseY = -100;
@@ -65,11 +67,16 @@ export default function CustomCursor() {
       document.removeEventListener('mouseleave', handleMouseLeave);
       cancelAnimationFrame(animId);
     };
-  }, [isVisible]);
+  }, [isVisible, prefersReducedMotion]);
+
+  if (prefersReducedMotion) {
+    return null;
+  }
 
   return (
     <div
       ref={dotRef}
+      aria-hidden="true"
       className={`fixed top-0 left-0 pointer-events-none z-[999] rounded-full bg-white mix-blend-difference transition-[width,height,opacity] duration-150 ease-out ${
         !isVisible ? 'opacity-0' : 'opacity-100'
       } ${isHovered ? 'w-5 h-5' : 'w-2.5 h-2.5'}`}

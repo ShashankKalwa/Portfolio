@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Cpu, Zap, Shield, Terminal, GraduationCap } from 'lucide-react';
+import DecryptedText from './reactbits/DecryptedText';
 
 export default function AboutZeroGravity() {
   const imageContainerRef = useRef(null);
@@ -58,7 +59,13 @@ export default function AboutZeroGravity() {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-2">
               <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
-              <span>01 / Identity</span>
+              <DecryptedText
+                text="01 / Identity"
+                animateOn="view"
+                sequential
+                speed={35}
+                maxIterations={10}
+              />
             </div>
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-space font-bold tracking-tight uppercase">
               About Me
@@ -87,13 +94,17 @@ export default function AboutZeroGravity() {
             {/* Base Monochrome Layer */}
             <div className="relative w-full flex items-center justify-center">
               <img
-                src="/about-portrait-sticker.png"
+                src="/about-portrait-sticker.webp"
                 alt="Shashank Kalwa"
+                width={1024}
+                height={1536}
+                decoding="async"
                 className="w-full h-auto object-contain filter grayscale contrast-125 brightness-95 select-none transition-all duration-300"
               />
 
               {/* Full Color Flashlight Mask Layer */}
               <div
+                aria-hidden="true"
                 className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-150"
                 style={{
                   opacity: flashlight.active ? 1 : 0,
@@ -106,8 +117,11 @@ export default function AboutZeroGravity() {
                 }}
               >
                 <img
-                  src="/about-portrait-sticker.png"
-                  alt="Shashank Kalwa Color"
+                  src="/about-portrait-sticker.webp"
+                  alt=""
+                  width={1024}
+                  height={1536}
+                  decoding="async"
                   className="w-full h-auto object-contain select-none filter contrast-105 saturate-125"
                 />
               </div>

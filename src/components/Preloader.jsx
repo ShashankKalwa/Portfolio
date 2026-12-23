@@ -1,40 +1,68 @@
 import React, { useState, useEffect } from 'react';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 
 export default function Preloader({ onComplete }) {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [progress, setProgress] = useState(0);
   const [isFading, setIsFading] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            setIsFading(true);
-            setTimeout(() => {
-              if (onComplete) onComplete();
-            }, 600);
-          }, 250);
-          return 100;
-        }
-        const diff = Math.floor(Math.random() * 8) + 4;
-        return Math.min(prev + diff, 100);
-      });
-    }, 40);
+    if (prefersReducedMotion) {
+      if (onComplete) onComplete();
+      return undefined;
+    }
 
-    return () => clearInterval(interval);
-  }, [onComplete]);
+    let rafId;
+    let holdTimer;
+    let doneTimer;
+    let startTime = null;
+    const countDuration = 650;
+
+    const tick = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const ratio = Math.min(elapsed / countDuration, 1);
+      const nextProgress = Math.round(ratio * 100);
+      setProgress(nextProgress);
+
+      if (ratio < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        holdTimer = setTimeout(() => {
+          setIsFading(true);
+          doneTimer = setTimeout(() => {
+            if (onComplete) onComplete();
+          }, 300);
+        }, 50);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (holdTimer) clearTimeout(holdTimer);
+      if (doneTimer) clearTimeout(doneTimer);
+    };
+  }, [onComplete, prefersReducedMotion]);
+
+  if (prefersReducedMotion) {
+    return null;
+  }
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#121214] p-6 sm:p-8 md:p-14 text-white transition-all duration-700 pointer-events-auto ${
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Shashank Kalwa portfolio"
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#121214] p-6 sm:p-8 md:p-14 text-white transition-all duration-300 pointer-events-auto ${
         isFading ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
       }`}
     >
       {/* Top minimal bar */}
       <div className="w-full flex items-center justify-between text-xs font-mono text-zinc-500 uppercase tracking-widest border-b border-zinc-800/80 pb-4">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-ping" aria-hidden="true" />
           <span>SHASHANK KALWA</span>
         </div>
         <div>PORTFOLIO 2026</div>
@@ -48,9 +76,16 @@ export default function Preloader({ onComplete }) {
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full bg-zinc-900 h-1.5 rounded-full overflow-hidden mt-8 border border-zinc-800">
+        <div
+          className="w-full bg-zinc-900 h-1.5 rounded-full overflow-hidden mt-8 border border-zinc-800"
+          role="progressbar"
+          aria-valuenow={progress}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Portfolio loading progress"
+        >
           <div
-            className="h-full bg-gradient-to-r from-[#C8705D] via-[#22D3EE] to-[#7C5CFF] transition-all duration-100 ease-out"
+            className="h-full bg-gradient-to-r from-[#C8705D] via-[#22D3EE] to-[#7C5CFF] transition-all duration-75 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>

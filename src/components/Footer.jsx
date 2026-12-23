@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowUp, Mail, Phone, Github, Linkedin, Copy, Check, MapPin } from 'lucide-react';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
+import DecryptedText from './reactbits/DecryptedText';
 
 export default function Footer() {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [copied, setCopied] = useState(false);
   const email = 'shashankkalwa2005@gmail.com';
   const phone = '+91 82628 36430';
@@ -13,7 +16,7 @@ export default function Footer() {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   };
 
   return (
@@ -28,7 +31,13 @@ export default function Footer() {
         <div className="flex flex-col gap-5">
           <div className="flex items-center gap-2 font-mono text-xs text-[#22D3EE] tracking-widest uppercase">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>05 / Contact</span>
+            <DecryptedText
+              text="05 / Contact"
+              animateOn="view"
+              sequential
+              speed={35}
+              maxIterations={10}
+            />
           </div>
 
           <h2 className="text-3xl sm:text-5xl md:text-7xl font-space font-bold uppercase tracking-tight leading-[1.02] text-white">
@@ -52,9 +61,11 @@ export default function Footer() {
                 {email}
               </span>
               <button
+                type="button"
                 onClick={handleCopyEmail}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#12382D] border border-emerald-500/30 text-emerald-300 font-mono text-xs hover:bg-[#1a4a3c] transition-colors"
                 title="Copy email to clipboard"
+                aria-label={copied ? 'Email copied to clipboard' : 'Copy email address to clipboard'}
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'COPIED' : 'COPY'}</span>
@@ -104,7 +115,7 @@ export default function Footer() {
                 <Github className="w-3.5 h-3.5" /> GitHub
               </a>
               <a
-                href="https://linkedin.com/in/shashankkalwa"
+                href="https://www.linkedin.com/in/shashank-kalwa/"
                 target="_blank"
                 rel="noreferrer"
                 className="text-zinc-300 hover:text-[#22D3EE] transition-colors flex items-center gap-2"
@@ -150,6 +161,7 @@ export default function Footer() {
           <div className="flex flex-col justify-between items-start sm:items-end">
             <div className="text-zinc-500 uppercase mb-3">Back to Top</div>
             <button
+              type="button"
               onClick={scrollToTop}
               className="w-11 h-11 rounded-full border border-[#174839] bg-[#0B251E] flex items-center justify-center text-zinc-300 hover:text-white hover:border-[#22D3EE] hover:bg-[#22D3EE]/20 transition-all duration-200"
               aria-label="Back to Top"

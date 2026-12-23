@@ -1,119 +1,114 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Activity, ShieldCheck, Zap, Award } from 'lucide-react';
+import React from 'react';
+import { GraduationCap, Code2, ShieldCheck, Globe } from 'lucide-react';
+import SpotlightCard from './reactbits/SpotlightCard';
+import DecryptedText from './reactbits/DecryptedText';
 
 export default function StatCounters() {
-  const containerRef = useRef(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const [counts, setCounts] = useState({
-    pipelineSteps: 0,
-    taxonomyLabels: 0,
-    latency: 100,
-    testPass: 0,
-  });
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-
-          let startTime = null;
-          const duration = 1600;
-
-          const step = (timestamp) => {
-            if (!startTime) startTime = timestamp;
-            const progress = Math.min((timestamp - startTime) / duration, 1);
-            const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-
-            setCounts({
-              pipelineSteps: Math.floor(12 * ease),
-              taxonomyLabels: Math.floor(7 * ease),
-              latency: Math.max(50, Math.floor(100 - 50 * ease)),
-              testPass: Math.floor(100 * ease),
-            });
-
-            if (progress < 1) {
-              requestAnimationFrame(step);
-            }
-          };
-
-          requestAnimationFrame(step);
-        }
-      },
-      { threshold: 0.25 }
-    );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [hasAnimated]);
-
-  const stats = [
+  const highlights = [
     {
-      label: 'VERIFICATION PIPELINE',
-      value: `${counts.pipelineSteps}-STEP`,
-      sub: 'Gemini 2.5 Flash, ClaimBuster, Tavily & Gemini 2.5 Pro',
-      icon: Activity,
+      label: 'EDUCATION',
+      value: 'B.Tech CSE',
+      meta: '08/2025 – Pursuing',
+      sub: "Dr. D.Y. Patil Pratisthan's College of Engineering, Kolhapur · Diploma in IT, GP Solapur (2021–2024)",
+      icon: GraduationCap,
       accent: '#22D3EE',
     },
     {
-      label: 'VERDICT TAXONOMY',
-      value: `${counts.taxonomyLabels}-LABEL`,
-      sub: 'Explainable classification with credibility-weighted scoring',
-      icon: Zap,
+      label: 'CORE CS & DSA',
+      value: 'Java + Python',
+      meta: 'CS Fundamentals',
+      sub: 'Strong foundation in Core Java, C/C++, Object-Oriented Programming (OOP), DSA & REST APIs',
+      icon: Code2,
       accent: '#C8705D',
     },
     {
-      label: 'REALTIME STREAMING',
-      value: `<${counts.latency}ms`,
-      sub: 'Supabase Realtime WebSockets & Upstash Redis caching',
+      label: 'ENGINEERING RIGOR',
+      value: 'CI/CD + AI',
+      meta: 'Workflow & Quality',
+      sub: 'Agentic AI coding tools paired with Docker, GitHub Actions, Flake8, ESLint & Pytest checks',
       icon: ShieldCheck,
       accent: '#7C5CFF',
     },
     {
-      label: 'CI/CD AUTOMATION',
-      value: `${counts.testPass}%`,
-      sub: 'Automated GitHub Actions with Flake8, ESLint & Pytest',
-      icon: Award,
+      label: 'COMMUNICATION',
+      value: '4 Languages',
+      meta: 'Team Collaboration',
+      sub: 'English (Fluent) · Hindi (Proficient) · Marathi (Conversational) · Telugu (Native)',
+      icon: Globe,
       accent: '#10B981',
     },
   ];
 
   return (
     <section
-      ref={containerRef}
+      aria-label="Engineering and Education Highlights"
       className="relative w-full bg-[#18181B] text-white py-16 sm:py-20 px-4 sm:px-8 md:px-12 border-t border-zinc-800"
     >
-      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stats.map((st) => {
-          const Icon = st.icon;
-          return (
-            <div
-              key={st.label}
-              className="p-6 rounded-3xl bg-zinc-900/80 border border-zinc-800/80 hover:border-zinc-700 transition-all duration-300 flex flex-col justify-between gap-4 shadow-[0_15px_30px_rgba(0,0,0,0.4)]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
-                  {st.label}
-                </span>
-                <Icon className="w-4 h-4" style={{ color: st.accent }} />
-              </div>
-
-              <div
-                className="text-4xl sm:text-5xl font-space font-bold tracking-tight"
-                style={{ color: st.accent }}
-              >
-                {st.value}
-              </div>
-
-              <p className="text-zinc-400 font-sans text-xs leading-relaxed border-t border-zinc-800/80 pt-3">
-                {st.sub}
-              </p>
+      <div className="max-w-6xl mx-auto w-full flex flex-col gap-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-5 gap-3">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
+              <DecryptedText
+                text="Credentials & Strengths"
+                animateOn="view"
+                sequential
+                speed={35}
+                maxIterations={10}
+              />
             </div>
-          );
-        })}
+            <h2 className="text-2xl sm:text-4xl font-space font-bold uppercase tracking-tight">
+              Academic &amp; Engineering Profile
+            </h2>
+          </div>
+          <div className="font-mono text-xs text-zinc-400">
+            KOLHAPUR · SOLAPUR
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {highlights.map((item) => {
+            const Icon = item.icon;
+            return (
+              <SpotlightCard
+                key={item.label}
+                theme="dark"
+                spotlightColor={item.accent}
+                intensity={0.24}
+                borderGlow={0.8}
+                spotlightSize={220}
+                className="!p-6 !rounded-3xl border border-zinc-800/80 transition-colors duration-300 flex flex-col justify-between gap-4"
+                style={{
+                  '--spotlight-card-surface': 'rgba(24, 24, 27, 0.8)',
+                  '--spotlight-card-shadow': '0 15px 30px rgba(0, 0, 0, 0.4)',
+                }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
+                    {item.label}
+                  </span>
+                  <Icon className="w-4 h-4 flex-shrink-0" style={{ color: item.accent }} aria-hidden="true" />
+                </div>
+
+                <div>
+                  <div
+                    className="text-2xl sm:text-3xl font-space font-bold tracking-tight"
+                    style={{ color: item.accent }}
+                  >
+                    {item.value}
+                  </div>
+                  <div className="font-mono text-[11px] text-zinc-400 mt-1">
+                    {item.meta}
+                  </div>
+                </div>
+
+                <p className="text-zinc-300 font-sans text-xs leading-relaxed border-t border-zinc-800/80 pt-3">
+                  {item.sub}
+                </p>
+              </SpotlightCard>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
