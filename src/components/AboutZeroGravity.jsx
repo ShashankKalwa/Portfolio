@@ -51,34 +51,34 @@ export default function AboutZeroGravity() {
         </div>
       </div>
 
-      {/* Header */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between mb-10 sm:mb-14 border-b border-zinc-800 pb-5 gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
-            <span>01 / Identity</span>
+      {/* Interactive Stage: Vertically Centered Portrait + About Me Header above Engineering Bio */}
+      <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-x-8 lg:gap-x-12 gap-y-6 lg:gap-y-6 items-center">
+        {/* Header (Mobile: top | Desktop: right column above Engineering Background) */}
+        <div className="lg:col-start-6 lg:col-span-7 lg:row-start-1 flex flex-col sm:flex-row items-start sm:items-end justify-between border-b border-zinc-800 pb-5 gap-4">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-2">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
+              <span>01 / Identity</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-space font-bold tracking-tight uppercase">
+              About Me
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-space font-bold tracking-tight uppercase">
-            About Me
-          </h2>
+          <div className="text-left sm:text-right font-mono text-xs text-zinc-400">
+            <div>KOLHAPUR, MAHARASHTRA</div>
+            <div className="text-[#C8705D]">FULL-STACK &amp; AI ENGINEERING</div>
+          </div>
         </div>
-        <div className="text-left md:text-right font-mono text-xs text-zinc-400">
-          <div>KOLHAPUR, MAHARASHTRA</div>
-          <div className="text-[#C8705D]">FULL-STACK &amp; AI ENGINEERING</div>
-        </div>
-      </div>
 
-      {/* Interactive Stage: Portrait + Bio */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Column: Flashlight Sticker Portrait */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center">
+        {/* Left Column: Vertically Centered Flashlight Sticker Portrait */}
+        <div className="lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-2 flex flex-col items-center justify-center self-center">
           <div
             ref={imageContainerRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleMouseLeave}
-            className="relative group w-full max-w-[300px] sm:max-w-[340px] rounded-3xl p-4 bg-gradient-to-b from-white/[0.07] to-transparent border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur-sm"
+            className="relative group w-full max-w-[350px] sm:max-w-[410px] lg:max-w-[440px] rounded-3xl p-4 bg-gradient-to-b from-white/[0.07] to-transparent border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur-sm"
           >
             <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider text-center mb-2">
               Hover portrait to reveal color
@@ -98,10 +98,10 @@ export default function AboutZeroGravity() {
                 style={{
                   opacity: flashlight.active ? 1 : 0,
                   WebkitMaskImage: flashlight.active
-                    ? `radial-gradient(circle 130px at ${flashlight.x - 16}px ${flashlight.y - 40}px, black 40%, transparent 100%)`
+                    ? `radial-gradient(circle 155px at ${flashlight.x - 16}px ${flashlight.y - 40}px, black 40%, transparent 100%)`
                     : 'none',
                   maskImage: flashlight.active
-                    ? `radial-gradient(circle 130px at ${flashlight.x - 16}px ${flashlight.y - 40}px, black 40%, transparent 100%)`
+                    ? `radial-gradient(circle 155px at ${flashlight.x - 16}px ${flashlight.y - 40}px, black 40%, transparent 100%)`
                     : 'none',
                 }}
               >
@@ -121,7 +121,7 @@ export default function AboutZeroGravity() {
         </div>
 
         {/* Right Column: Engineering Bio */}
-        <div className="lg:col-span-7 flex flex-col gap-6">
+        <div className="lg:col-start-6 lg:col-span-7 lg:row-start-2 flex flex-col gap-6 self-start">
           <div className="bg-[#242428]/90 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-9 shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col gap-6">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#C8705D]/20 border border-[#C8705D]/40 flex items-center justify-center text-[#C8705D] flex-shrink-0">

@@ -100,7 +100,7 @@ export default function HeroReference() {
 
         {/* LAYER 1 (Mid-Plane): Interactive 3D Name Marquee */}
         <div
-          className="absolute left-1/2 bottom-[135px] sm:bottom-[175px] md:bottom-[215px] lg:bottom-[245px] xl:bottom-[270px] flex items-center w-[115vw] pointer-events-none z-10 preserve-3d transition-transform duration-200 ease-out"
+          className="absolute left-1/2 bottom-[155px] sm:bottom-[195px] md:bottom-[235px] lg:bottom-[265px] xl:bottom-[295px] flex items-center w-[115vw] pointer-events-none z-10 preserve-3d transition-transform duration-200 ease-out"
           style={{
             transform: `translateX(-50%) translate3d(${-mousePos.x * 8}px, ${-mousePos.y * 6}px, 0px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`,
           }}
@@ -131,7 +131,7 @@ export default function HeroReference() {
           <img
             src="/hero-portrait.png"
             alt="Shashank Kalwa"
-            className="h-[290px] sm:h-[360px] md:h-[450px] lg:h-[510px] xl:h-[560px] w-auto max-h-full object-contain object-bottom drop-shadow-[0_22px_40px_rgba(0,0,0,0.28)]"
+            className="h-[340px] sm:h-[410px] md:h-[520px] lg:h-[580px] xl:h-[640px] max-h-[64vh] md:max-h-[71vh] w-auto object-contain object-bottom drop-shadow-[0_22px_40px_rgba(0,0,0,0.28)]"
             style={{
               transform: `translate3d(${mousePos.x * 16}px, ${mousePos.y * 6}px, 50px)`,
               transition: 'transform 0.15s ease-out',
