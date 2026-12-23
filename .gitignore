@@ -46,3 +46,18 @@ Thumbs.db
 
 # TypeScript cache
 *.tsbuildinfo
+
+# Enforce npm lockfile (exclude yarn)
+yarn.lock
+
+# Local unoptimized root portrait cutouts / raw reference photos
+/Expandjpeg.*
+/WhatsApp Image*
+/hero-portrait.png
+/about-portrait.png
+/about-portrait-sticker.png
+
+# Temporary artifacts
+tmp/
+*.tmp
+.playwright-mcp/

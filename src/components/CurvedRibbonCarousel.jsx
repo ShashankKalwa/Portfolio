@@ -1,14 +1,32 @@
-import React from 'react';
-import { ExternalLink, Github, Sparkles, CheckCircle2, Activity, Layers, ShieldCheck, Radio } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  ExternalLink,
+  Github,
+  Sparkles,
+  CheckCircle2,
+  Activity,
+  Layers,
+  ShieldCheck,
+  Radio,
+  ChevronLeft,
+  ChevronRight,
+  BookOpen,
+  Clock,
+  LayoutGrid,
+  Lock,
+} from 'lucide-react';
 import DecryptedText from './reactbits/DecryptedText';
 import SpotlightCard from './reactbits/SpotlightCard';
 
-export default function CurvedRibbonCarousel() {
-  const veritasAI = {
+const PROJECTS = [
+  {
+    id: 'veritasai',
     title: 'VeritasAI',
     subtitle: 'Retrieval-Augmented Misinformation Verification Platform',
     badge: 'FLAGSHIP CASE STUDY',
     timeline: '2025 – Present • Deployed on Vercel & Render',
+    accent: '#22D3EE',
+    surfaceGradient: 'from-[#0d3238] via-[#111c24] to-[#12161c]',
     repoUrl: 'https://github.com/ShashankKalwa/VeritasAI',
     demoUrl: 'https://veritas-ai-delta.vercel.app/',
     problem:
@@ -57,6 +75,79 @@ export default function CurvedRibbonCarousel() {
         accent: '#10B981',
       },
     ],
+  },
+  {
+    id: 'tradex',
+    title: 'TradeX',
+    subtitle: 'Ledger-Derived Virtual Stock Trading Simulator',
+    badge: 'FULL-STACK CASE STUDY',
+    timeline: 'Virtual Funds Only • Full-Stack Trading Engine',
+    accent: '#C8705D',
+    surfaceGradient: 'from-[#2f1d18] via-[#1c1617] to-[#12161c]',
+    repoUrl: 'https://github.com/ShashankKalwa/TradeX',
+    demoUrl: '',
+    problem:
+      'Trading simulators often store balances and P&L statically alongside orders, making holdings and cost basis hard to reconcile when market, limit, or stop orders execute.',
+    approach:
+      'Built a Node.js, Express, and MongoDB trading engine where cash, weighted-average cost basis, holdings, and realized P&L are derived strictly from an append-only transaction ledger, paired with an 8s node-cron order sweep, Finnhub quotes, bcrypt + HttpOnly cookies, AES-256-CBC email encryption, and Nodemailer verification.',
+    result:
+      'Shipped a 9-surface React 18 + Redux Toolkit trading desk (Blotter, Markets, Portfolio, Orders, Ledger, Watchlist, Leaderboard) with live ticker quotations and stamped perforated order tickets.',
+    tags: [
+      'React 18',
+      'Vite',
+      'Redux Toolkit',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'Finnhub API',
+      'Nodemailer',
+      'node-cron',
+    ],
+    metrics: [
+      {
+        label: 'LEDGER ARCHITECTURE',
+        value: 'APPEND-ONLY',
+        sub: 'deriveCash, deriveHoldings & deriveRealized recompute balances line by line from transactions',
+        icon: BookOpen,
+        accent: '#C8705D',
+      },
+      {
+        label: 'TRADING DESK UI',
+        value: '9 SURFACES',
+        sub: 'Blotter, Markets, Portfolio, Orders, Ledger, Watchlist & Leaderboard built in React 18 + Redux Toolkit',
+        icon: LayoutGrid,
+        accent: '#22D3EE',
+      },
+      {
+        label: 'ORDER SCHEDULER',
+        value: '8s SWEEP',
+        sub: 'Automated node-cron sweep for limit and stop orders alongside Finnhub & Yahoo Finance quotes',
+        icon: Clock,
+        accent: '#10B981',
+      },
+      {
+        label: 'SECURITY POSTURE',
+        value: 'AES-256-CBC',
+        sub: 'bcrypt auth, HttpOnly cookie sessions, encrypted email PII, IP log hashing & email verification',
+        icon: Lock,
+        accent: '#7C5CFF',
+      },
+    ],
+  },
+];
+
+export default function CurvedRibbonCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const hasMultiple = PROJECTS.length > 1;
+  const activeProject = PROJECTS[activeIndex];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % PROJECTS.length);
   };
 
   return (
@@ -69,11 +160,11 @@ export default function CurvedRibbonCarousel() {
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col gap-8">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between border-b border-zinc-800 pb-5 gap-4">
+        {/* Header & Project Switcher */}
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between border-b border-zinc-800 pb-5 gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#22D3EE]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#22D3EE]" aria-hidden="true" />
               <DecryptedText
                 text="02 / Projects"
                 animateOn="view"
@@ -87,31 +178,91 @@ export default function CurvedRibbonCarousel() {
             </h2>
           </div>
 
-          <div className="font-mono text-xs text-zinc-400">
-            PRODUCTION CASE STUDY
-          </div>
+          {hasMultiple ? (
+            <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
+              <div
+                className="flex items-center gap-1.5 p-1 rounded-full bg-zinc-900/90 border border-zinc-800"
+                role="group"
+                aria-label="Select featured project"
+              >
+                {PROJECTS.map((project, idx) => {
+                  const isSelected = idx === activeIndex;
+                  return (
+                    <button
+                      key={project.id}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setActiveIndex(idx)}
+                      className={`px-3.5 py-1.5 rounded-full font-mono text-xs transition-colors motion-reduce:transition-none ${
+                        isSelected
+                          ? 'bg-white text-black font-bold shadow-sm'
+                          : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}. {project.title}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-xs text-zinc-400 tabular-nums" aria-live="polite">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous project"
+                  className="w-9 h-9 rounded-full border border-zinc-700 bg-zinc-900/90 flex items-center justify-center text-zinc-300 hover:text-white hover:border-[#22D3EE] transition-colors motion-reduce:transition-none"
+                >
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next project"
+                  className="w-9 h-9 rounded-full border border-zinc-700 bg-zinc-900/90 flex items-center justify-center text-zinc-300 hover:text-white hover:border-[#22D3EE] transition-colors motion-reduce:transition-none"
+                >
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="font-mono text-xs text-zinc-400">
+              PRODUCTION CASE STUDY
+            </div>
+          )}
         </div>
 
-        {/* Single Case-Study Card */}
-        <article className="w-full rounded-3xl p-6 sm:p-8 md:p-10 bg-gradient-to-br from-[#0d3238] via-[#111c24] to-[#12161c] border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] backdrop-blur-2xl flex flex-col gap-6">
+        {/* Active Project Case-Study Card */}
+        <article
+          className={`w-full rounded-3xl p-6 sm:p-8 md:p-10 bg-gradient-to-br ${activeProject.surfaceGradient} border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] backdrop-blur-2xl flex flex-col gap-6`}
+        >
           {/* Card Top */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full border border-[#22D3EE]/40 bg-[#22D3EE]/15 text-[#22D3EE]">
-              {veritasAI.badge}
+            <span
+              className="text-[11px] font-mono font-bold px-3 py-1 rounded-full border"
+              style={{
+                color: activeProject.accent,
+                borderColor: `${activeProject.accent}66`,
+                backgroundColor: `${activeProject.accent}24`,
+              }}
+            >
+              {activeProject.badge}
             </span>
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
-              <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-              <span>{veritasAI.timeline}</span>
+              <CheckCircle2 className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+              <span>{activeProject.timeline}</span>
             </div>
           </div>
 
           {/* Title & Subtitle */}
           <div>
             <h3 className="text-2xl sm:text-4xl font-space font-bold text-white tracking-tight mb-1.5">
-              {veritasAI.title}
+              {activeProject.title}
             </h3>
-            <p className="text-xs sm:text-sm font-mono text-[#22D3EE]">
-              {veritasAI.subtitle}
+            <p className="text-xs sm:text-sm font-mono" style={{ color: activeProject.accent }}>
+              {activeProject.subtitle}
             </p>
           </div>
 
@@ -122,7 +273,7 @@ export default function CurvedRibbonCarousel() {
                 01 / Problem
               </span>
               <p className="text-zinc-300 font-sans text-xs sm:text-sm leading-relaxed">
-                {veritasAI.problem}
+                {activeProject.problem}
               </p>
             </div>
 
@@ -131,7 +282,7 @@ export default function CurvedRibbonCarousel() {
                 02 / Approach
               </span>
               <p className="text-zinc-300 font-sans text-xs sm:text-sm leading-relaxed">
-                {veritasAI.approach}
+                {activeProject.approach}
               </p>
             </div>
 
@@ -140,7 +291,7 @@ export default function CurvedRibbonCarousel() {
                 03 / Result
               </span>
               <p className="text-zinc-300 font-sans text-xs sm:text-sm leading-relaxed">
-                {veritasAI.result}
+                {activeProject.result}
               </p>
             </div>
           </div>
@@ -151,7 +302,7 @@ export default function CurvedRibbonCarousel() {
               04 / Stack
             </div>
             <div className="flex flex-wrap gap-2">
-              {veritasAI.tags.map((tag) => (
+              {activeProject.tags.map((tag) => (
                 <span
                   key={tag}
                   className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-zinc-200"
@@ -165,34 +316,36 @@ export default function CurvedRibbonCarousel() {
           {/* Action Links */}
           <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-white/10">
             <a
-              href={veritasAI.repoUrl}
+              href={activeProject.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-full font-mono text-xs font-bold border border-white/20 bg-white/5 text-white hover:bg-white/15 transition-all flex items-center gap-2"
             >
-              <Github className="w-4 h-4" />
+              <Github className="w-4 h-4" aria-hidden="true" />
               GITHUB REPO
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
-            <a
-              href={veritasAI.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full font-mono text-xs font-bold bg-[#22D3EE] text-black hover:bg-white transition-all flex items-center gap-2"
-            >
-              LIVE DEMO
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            {activeProject.demoUrl && (
+              <a
+                href={activeProject.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-full font-mono text-xs font-bold bg-[#22D3EE] text-black hover:bg-white transition-all flex items-center gap-2"
+              >
+                LIVE DEMO
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </article>
 
         {/* Project-Specific Architecture Telemetry */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {veritasAI.metrics.map((metric) => {
+          {activeProject.metrics.map((metric) => {
             const Icon = metric.icon;
             return (
               <SpotlightCard
-                key={metric.label}
+                key={`${activeProject.id}-${metric.label}`}
                 theme="dark"
                 spotlightColor={metric.accent}
                 intensity={0.24}
