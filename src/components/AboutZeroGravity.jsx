@@ -10,9 +10,9 @@ const TECH_GROUPS = [
     items: ['Python', 'FastAPI', 'Java', 'C / C++', 'Node.js', 'Express'],
   },
   {
-    label: 'AI & Retrieval',
+    label: 'AI & ML Systems',
     accent: '#C8705D',
-    items: ['Gemini 2.5', 'HuggingFace', 'RAG Pipelines', 'pgvector'],
+    items: ['PyTorch', 'Gemini 2.5', 'HuggingFace', 'RAG Pipelines', 'pgvector', 'ONNX / TFLite'],
   },
   {
     label: 'Frontend & State',

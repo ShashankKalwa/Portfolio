@@ -16,6 +16,8 @@ import {
   ChevronUp,
   Eye,
   EyeOff,
+  Cpu,
+  Gauge,
 } from 'lucide-react';
 import DecryptedText from './reactbits/DecryptedText';
 import SpotlightCard from './reactbits/SpotlightCard';
@@ -167,6 +169,78 @@ const PROJECTS = [
       },
     ],
   },
+  {
+    id: 'plantdoctor-ai',
+    title: 'PlantDoctor AI',
+    subtitle: 'EfficientNetV2-S Plant Disease Detection & FastAPI API',
+    badge: 'COMPUTER VISION + API',
+    timeline: '54,306 Images • Hugging Face Spaces',
+    accent: '#10B981',
+    surfaceGradient: 'from-[#0d2d23] via-[#101e1c] to-[#12161c]',
+    repoUrl: 'https://github.com/ShashankKalwa/Plant-Disease-Detection-AI-Model',
+    demoUrl: 'https://huggingface.co/spaces/ShashankKalwa/PlantDoctor_AI-Disease_Detection_API',
+    summary: {
+      what: 'AI plant disease classifier & FastAPI API covering 38 classes across 14 crops.',
+      how: 'Two-phase PyTorch EfficientNetV2-S training on 54,306 images with ONNX & TFLite export.',
+      result: '99.78% accuracy with disease cure/prevention lookup, live on Hugging Face Spaces.',
+    },
+    architecture: {
+      title: 'Vision Inference & Edge Pipeline',
+      steps: [
+        { step: '01', name: 'Leaf Image API', detail: 'FastAPI /predict & /predict/batch' },
+        { step: '02', name: 'EfficientNetV2-S', detail: 'PyTorch 2-phase fine-tune + GELU head' },
+        { step: '03', name: 'Disease DB', detail: 'CSV knowledge base + fuzzy matching' },
+        { step: '04', name: 'Cloud & Edge', detail: 'HF Spaces · Docker · ONNX · TFLite INT8' },
+      ],
+    },
+    problem:
+      'Crop leaf diseases require fast, accessible classification backed by clear treatment guidance without heavy cloud hardware dependencies.',
+    approach:
+      'Trained EfficientNetV2-S in PyTorch using two-phase fine-tuning (5-epoch head warm-up + 30-epoch full fine-tuning with CosineAnnealingLR) on 54,306 PlantVillage images across 38 classes, paired with a FastAPI REST API, Pydantic v2 schemas, fuzzy CSV disease lookup, and ONNX / TFLite FP32 & INT8 edge exports.',
+    result:
+      'Achieved 99.78% accuracy with < 300ms CPU target inference, top-5 confidence predictions with cure and prevention steps, Docker deployment, and a live API hosted on Hugging Face Spaces.',
+    tags: [
+      'Python 3.9+',
+      'PyTorch',
+      'EfficientNetV2-S',
+      'FastAPI',
+      'Pydantic v2',
+      'ONNX',
+      'TFLite (FP32 & INT8)',
+      'Docker',
+      'Hugging Face Spaces',
+    ],
+    metrics: [
+      {
+        label: 'MODEL ACCURACY',
+        value: '99.78%',
+        sub: 'EfficientNetV2-S fine-tuned across 54,306 PlantVillage leaf images',
+        icon: Sparkles,
+        accent: '#10B981',
+      },
+      {
+        label: 'DISEASE COVERAGE',
+        value: '38 CLASSES',
+        sub: 'Multi-crop detection spanning 14 plant species with top-5 confidence breakdown',
+        icon: Layers,
+        accent: '#22D3EE',
+      },
+      {
+        label: 'INFERENCE TARGET',
+        value: '<300ms CPU',
+        sub: 'FastAPI REST API (/predict, /predict/batch, /diseases) with CSV cure & prevention DB',
+        icon: Gauge,
+        accent: '#C8705D',
+      },
+      {
+        label: 'MOBILE & EDGE EXPORT',
+        value: 'ONNX + TFLITE',
+        sub: 'Automated export pipeline to ONNX and FP32 / INT8 quantized TFLite models',
+        icon: Cpu,
+        accent: '#7C5CFF',
+      },
+    ],
+  },
 ];
 
 function ArchitectureDiagramContent({ architecture, accent, monochrome }) {
@@ -206,7 +280,7 @@ function ArchitectureDiagramContent({ architecture, accent, monochrome }) {
         </svg>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
         {architecture.steps.map((node, idx) => (
           <div
             key={node.step}
@@ -488,7 +562,7 @@ export default function CurvedRibbonCarousel() {
         <div className="w-full h-full bg-[radial-gradient(#333_1px,transparent_1px)] [background-size:24px_24px]" />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col gap-8">
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between border-b border-zinc-800 pb-5 gap-4">
           <div>
@@ -513,7 +587,7 @@ export default function CurvedRibbonCarousel() {
         </div>
 
         {/* Concise Project Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {PROJECTS.map((project) => (
             <ProjectCard
               key={project.id}
