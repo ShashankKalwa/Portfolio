@@ -1,44 +1,43 @@
-import React, { useState, useRef } from 'react';
-import { Cpu, Zap, Shield, Terminal, GraduationCap } from 'lucide-react';
+import React from 'react';
+import { Terminal, GraduationCap } from 'lucide-react';
 import DecryptedText from './reactbits/DecryptedText';
+import useFlashlight from '../hooks/useFlashlight';
+
+const TECH_GROUPS = [
+  {
+    label: 'Backend & Languages',
+    accent: '#22D3EE',
+    items: ['Python', 'FastAPI', 'Java', 'C / C++', 'Node.js', 'Express'],
+  },
+  {
+    label: 'AI & Retrieval',
+    accent: '#C8705D',
+    items: ['Gemini 2.5', 'HuggingFace', 'RAG Pipelines', 'pgvector'],
+  },
+  {
+    label: 'Frontend & State',
+    accent: '#7C5CFF',
+    items: ['React', 'Redux Toolkit', 'Vite', 'Tailwind CSS'],
+  },
+  {
+    label: 'Data & DevOps',
+    accent: '#10B981',
+    items: ['PostgreSQL', 'MongoDB', 'Supabase', 'Redis', 'Docker', 'GitHub Actions'],
+  },
+];
 
 export default function AboutZeroGravity() {
-  const imageContainerRef = useRef(null);
-  const [flashlight, setFlashlight] = useState({
-    x: 0,
-    y: 0,
-    active: false,
-  });
-
-  const handleMouseMove = (e) => {
-    if (!imageContainerRef.current) return;
-    const rect = imageContainerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setFlashlight({ x, y, active: true });
-  };
-
-  const handleMouseLeave = () => {
-    setFlashlight((prev) => ({ ...prev, active: false }));
-  };
-
-  const handleTouchMove = (e) => {
-    if (!imageContainerRef.current || !e.touches[0]) return;
-    const rect = imageContainerRef.current.getBoundingClientRect();
-    const x = e.touches[0].clientX - rect.left;
-    const y = e.touches[0].clientY - rect.top;
-    setFlashlight({ x, y, active: true });
-  };
+  const { containerRef, overlayRef } = useFlashlight();
 
   return (
     <section
       id="about"
-      className="relative w-full min-h-screen bg-[#1A1A1A] text-white py-20 sm:py-24 px-4 sm:px-8 md:px-12 overflow-hidden flex flex-col justify-center items-center"
+      className="relative w-full min-h-screen bg-[#1A1A1A] text-white border-t border-white/10 py-20 sm:py-24 px-4 sm:px-8 md:px-12 overflow-hidden flex flex-col justify-center items-center"
     >
-      {/* Subtle Ambient Background */}
-      <div className="absolute inset-0 pointer-events-none opacity-20">
-        <div className="absolute w-[600px] h-[600px] -top-40 -left-40 rounded-full bg-gradient-to-tr from-[#22D3EE]/20 to-transparent blur-[120px]" />
-        <div className="absolute w-[600px] h-[600px] -bottom-40 -right-40 rounded-full bg-gradient-to-bl from-[#7C5CFF]/20 to-transparent blur-[120px]" />
+      {/* Subtle Ambient Background (gradient glows instead of expensive blur filters) */}
+      <div className="absolute inset-0 pointer-events-none opacity-25">
+        <div className="absolute w-[600px] h-[600px] -top-40 -left-40 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.28)_0%,transparent_70%)]" />
+        <div className="absolute w-[600px] h-[600px] -bottom-40 -right-40 rounded-full bg-[radial-gradient(circle,rgba(124,92,255,0.28)_0%,transparent_70%)]" />
         <div className="w-full h-full bg-[linear-gradient(to_right,#333333_1px,transparent_1px),linear-gradient(to_bottom,#333333_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-30" />
       </div>
 
@@ -60,7 +59,7 @@ export default function AboutZeroGravity() {
             <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-2">
               <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
               <DecryptedText
-                text="01 / Identity"
+                text="02 / Identity"
                 animateOn="view"
                 sequential
                 speed={35}
@@ -80,11 +79,7 @@ export default function AboutZeroGravity() {
         {/* Left Column: Vertically Centered Flashlight Sticker Portrait */}
         <div className="lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-2 flex flex-col items-center justify-center self-center">
           <div
-            ref={imageContainerRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleMouseLeave}
+            ref={containerRef}
             className="relative group w-full max-w-[350px] sm:max-w-[410px] lg:max-w-[440px] rounded-3xl p-4 bg-gradient-to-b from-white/[0.07] to-transparent border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur-sm"
           >
             <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider text-center mb-2">
@@ -99,21 +94,19 @@ export default function AboutZeroGravity() {
                 width={1024}
                 height={1536}
                 decoding="async"
-                className="w-full h-auto object-contain filter grayscale contrast-125 brightness-95 select-none transition-all duration-300"
+                className="w-full h-auto object-contain filter grayscale contrast-125 brightness-95 select-none"
               />
 
               {/* Full Color Flashlight Mask Layer */}
               <div
+                ref={overlayRef}
                 aria-hidden="true"
-                className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-150"
+                className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-150"
                 style={{
-                  opacity: flashlight.active ? 1 : 0,
-                  WebkitMaskImage: flashlight.active
-                    ? `radial-gradient(circle 155px at ${flashlight.x - 16}px ${flashlight.y - 40}px, black 40%, transparent 100%)`
-                    : 'none',
-                  maskImage: flashlight.active
-                    ? `radial-gradient(circle 155px at ${flashlight.x - 16}px ${flashlight.y - 40}px, black 40%, transparent 100%)`
-                    : 'none',
+                  WebkitMaskImage:
+                    'radial-gradient(circle 155px at var(--fx, -999px) var(--fy, -999px), black 40%, transparent 100%)',
+                  maskImage:
+                    'radial-gradient(circle 155px at var(--fx, -999px) var(--fy, -999px), black 40%, transparent 100%)',
                 }}
               >
                 <img
@@ -159,34 +152,39 @@ export default function AboutZeroGravity() {
               maintaining quality through CI/CD, testing, and clean architecture.
             </p>
 
-            {/* Core Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-              <div className="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col gap-2 hover:border-[#22D3EE]/50 transition-all">
-                <Cpu className="w-5 h-5 text-[#22D3EE]" />
-                <div className="text-sm font-space font-bold">FastAPI &amp; RAG</div>
-                <div className="text-xs text-zinc-400">Gemini 2.5, Tavily, pgvector &amp; HuggingFace</div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col gap-2 hover:border-[#7C5CFF]/50 transition-all">
-                <Zap className="w-5 h-5 text-[#7C5CFF]" />
-                <div className="text-sm font-space font-bold">Real-Time &amp; Cache</div>
-                <div className="text-xs text-zinc-400">Supabase Realtime, Upstash Redis, APScheduler</div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col gap-2 hover:border-[#C8705D]/50 transition-all">
-                <Shield className="w-5 h-5 text-[#C8705D]" />
-                <div className="text-sm font-space font-bold">Testing &amp; CI/CD</div>
-                <div className="text-xs text-zinc-400">Docker, GitHub Actions, Pytest &amp; ESLint</div>
-              </div>
+            {/* Grouped Tech Stack */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              {TECH_GROUPS.map((group) => (
+                <div
+                  key={group.label}
+                  className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col gap-2"
+                >
+                  <div
+                    className="text-[11px] font-mono font-bold uppercase tracking-wider"
+                    style={{ color: group.accent }}
+                  >
+                    {group.label}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/40 border border-white/10 text-zinc-300"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Education Footer */}
-            <div className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono gap-2">
-              <div className="flex items-center gap-2 text-zinc-300">
-                <GraduationCap className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                <span>B.Tech CSE — Dr. D.Y. Patil College of Engg, Kolhapur</span>
-              </div>
-              <span className="text-[#22D3EE] font-semibold">Available for Roles</span>
+            {/* Education */}
+            <div className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/80 flex items-center gap-2.5 text-xs font-mono text-zinc-300">
+              <GraduationCap className="w-4 h-4 text-emerald-400 flex-shrink-0" aria-hidden="true" />
+              <span>
+                B.Tech CSE (08/2025 – Pursuing) — Dr. D.Y. Patil Pratisthan&apos;s College of Engineering, Kolhapur &middot; Diploma in IT, GP Solapur (2021–2024)
+              </span>
             </div>
           </div>
         </div>

@@ -32,7 +32,7 @@ export default function Footer() {
           <div className="flex items-center gap-2 font-mono text-xs text-[#22D3EE] tracking-widest uppercase">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
             <DecryptedText
-              text="05 / Contact"
+              text="03 / Contact"
               animateOn="view"
               sequential
               speed={35}
@@ -137,14 +137,14 @@ export default function Footer() {
               <a href="#hero" className="text-zinc-300 hover:text-[#22D3EE] transition-colors">
                 Home
               </a>
-              <a href="#about" className="text-zinc-300 hover:text-[#22D3EE] transition-colors">
-                About
-              </a>
               <a href="#work" className="text-zinc-300 hover:text-[#22D3EE] transition-colors">
                 Projects
               </a>
-              <a href="#architecture" className="text-zinc-300 hover:text-[#22D3EE] transition-colors">
-                Tech Matrix
+              <a href="#about" className="text-zinc-300 hover:text-[#22D3EE] transition-colors">
+                About
+              </a>
+              <a href="#contact" className="text-zinc-300 hover:text-[#22D3EE] transition-colors">
+                Contact
               </a>
             </div>
           </div>

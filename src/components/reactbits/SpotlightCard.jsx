@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef } from 'react';
 
@@ -57,7 +57,7 @@ const SpotlightCard = ({
   softness = 0.7,
   shape = 'circle',
   borderGlow = 0.6,
-  proximity = 80,
+  proximity = 0,
   smoothing = 0.3,
   ambient = false,
   flare = true,
@@ -197,17 +197,19 @@ const SpotlightCard = ({
     wakeRef.current = wake;
 
     const onMove = event => {
+      if (!state.visible && state.presence === 0) return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
-      if (state.presence > 0 || settingsRef.current.proximity > 0 || root.contains(event.target)) wake();
+      if (state.presence > 0 || (settingsRef.current.proximity > 0 && state.visible) || root.contains(event.target)) wake();
     };
     const onOut = event => {
       if (event.relatedTarget) return;
       pointer.active = false;
-      wake();
+      if (state.presence > 0) wake();
     };
     const onDown = event => {
+      if (!state.visible) return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
@@ -218,7 +220,7 @@ const SpotlightCard = ({
       if (event.pointerType !== 'mouse') pointer.active = false;
       if (!state.pressed && event.pointerType === 'mouse') return;
       state.pressed = false;
-      wake();
+      if (state.presence > 0) wake();
     };
     const onFocusIn = event => {
       if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return;
@@ -228,10 +230,10 @@ const SpotlightCard = ({
     const onFocusOut = event => {
       if (root.contains(event.relatedTarget)) return;
       focus = null;
-      wake();
+      if (state.presence > 0) wake();
     };
     const onScroll = () => {
-      if (pointer.active || state.presence > 0) wake();
+      if (state.visible && (pointer.active || state.presence > 0)) wake();
     };
 
     const observer = new IntersectionObserver(entries => {
@@ -239,12 +241,12 @@ const SpotlightCard = ({
       if (state.visible) wake();
     });
     observer.observe(root);
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
+    window.addEventListener('pointercancel', onUp, { passive: true });
     window.addEventListener('scroll', onScroll, { capture: true, passive: true });
-    document.addEventListener('pointerout', onOut);
-    root.addEventListener('pointerdown', onDown);
+    document.addEventListener('pointerout', onOut, { passive: true });
+    root.addEventListener('pointerdown', onDown, { passive: true });
     root.addEventListener('focusin', onFocusIn);
     root.addEventListener('focusout', onFocusOut);
     wake();

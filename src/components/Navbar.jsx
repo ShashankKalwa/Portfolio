@@ -14,10 +14,8 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: 'About', href: '#about' },
     { label: 'Work', href: '#work' },
-    { label: 'Skills', href: '#architecture' },
-    { label: 'Services', href: '#services' },
+    { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ];
 

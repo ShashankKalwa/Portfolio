@@ -2,16 +2,10 @@ import React, { useState, useEffect, useCallback } from 'react';
 import usePrefersReducedMotion, { getPrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import ClickSpark from './components/reactbits/ClickSpark';
 import Preloader from './components/Preloader';
-import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import HeroReference from './components/HeroReference';
-import TechLogoStrip from './components/TechLogoStrip';
 import AboutZeroGravity from './components/AboutZeroGravity';
-import KineticManifesto from './components/KineticManifesto';
 import CurvedRibbonCarousel from './components/CurvedRibbonCarousel';
-import ArchitectureStack from './components/ArchitectureStack';
-import StatCounters from './components/StatCounters';
-import ServicesAccordion from './components/ServicesAccordion';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 
@@ -104,38 +98,16 @@ export default function App() {
         {/* Initial Boot Preloader */}
         {loading && <Preloader onComplete={handlePreloaderComplete} />}
 
-        {/* Dot Custom Cursor */}
-        <CustomCursor />
-
         {/* Floating Pill Navigation */}
         <Navbar />
 
-        {/* Alternating Light / Dark Portfolio Sections */}
+        {/* Portfolio Sections: Hero -> Projects -> About -> Contact */}
         <main id="main-content" tabIndex={-1} className="w-full overflow-x-hidden outline-none">
-          {/* 1. Light: 3D Editorial Hero + Tech Stack Strip */}
           <HeroReference />
-          <TechLogoStrip />
-
-          {/* 2. Dark: About Me & Flashlight Portrait */}
-          <AboutZeroGravity />
-
-          {/* 3. Light: Design Philosophy Manifesto */}
-          <KineticManifesto />
-
-          {/* 4. Dark: Flagship Project Case Study */}
           <CurvedRibbonCarousel />
-
-          {/* 5. Light: Tech Matrix */}
-          <ArchitectureStack />
-
-          {/* 6. Dark: Engineering Metrics */}
-          <StatCounters />
-
-          {/* 7. Light: Services & Capabilities */}
-          <ServicesAccordion />
+          <AboutZeroGravity />
         </main>
 
-        {/* 8. Dark: Emerald Footer & Contact */}
         <Footer />
 
         {/* Floating Scroll-to-Top Button */}

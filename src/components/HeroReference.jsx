@@ -1,48 +1,88 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Github, Linkedin, Mail, Globe, ArrowUpRight, Download } from 'lucide-react';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 
 export default function HeroReference() {
   const prefersReducedMotion = usePrefersReducedMotion();
   const containerRef = useRef(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const layer0Ref = useRef(null);
+  const layer1Ref = useRef(null);
+  const portraitRef = useRef(null);
 
   useEffect(() => {
+    const applyTransforms = (x, y, withTransition) => {
+      const rotX = -y * 7;
+      const rotY = x * 9;
+      const rotZ = -2.5 + x * 1.5;
+      const transition = withTransition ? 'transform 0.25s ease-out' : 'none';
+
+      if (layer0Ref.current) {
+        layer0Ref.current.style.transition = transition;
+        layer0Ref.current.style.transform = `translate3d(${(-x * 24).toFixed(1)}px, ${(-y * 14).toFixed(1)}px, -80px) rotateX(${(rotX * 0.55).toFixed(2)}deg) rotateY(${(rotY * 0.55).toFixed(2)}deg)`;
+      }
+      if (layer1Ref.current) {
+        layer1Ref.current.style.transition = transition;
+        layer1Ref.current.style.transform = `translateX(-50%) translate3d(${(-x * 8).toFixed(1)}px, ${(-y * 6).toFixed(1)}px, 0px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
+      }
+      if (portraitRef.current) {
+        portraitRef.current.style.transition = transition;
+        portraitRef.current.style.transform = `translate3d(${(x * 16).toFixed(1)}px, ${(y * 6).toFixed(1)}px, 50px)`;
+      }
+    };
+
     if (prefersReducedMotion) {
-      setMousePos({ x: 0, y: 0 });
+      if (layer0Ref.current) {
+        layer0Ref.current.style.transition = 'none';
+        layer0Ref.current.style.transform = 'translate3d(0px, 0px, -80px)';
+      }
+      if (layer1Ref.current) {
+        layer1Ref.current.style.transition = 'none';
+        layer1Ref.current.style.transform = 'translateX(-50%) rotateZ(-2.5deg)';
+      }
+      if (portraitRef.current) {
+        portraitRef.current.style.transition = 'none';
+        portraitRef.current.style.transform = 'none';
+      }
       return undefined;
     }
 
+    const el = containerRef.current;
+    if (!el) return undefined;
+
+    let rafId = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let leaving = false;
+
+    const flush = () => {
+      rafId = 0;
+      applyTransforms(targetX, targetY, leaving);
+    };
+
     const handleMouseMove = (e) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      setMousePos({ x, y });
+      const rect = el.getBoundingClientRect();
+      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      leaving = false;
+      if (!rafId) rafId = requestAnimationFrame(flush);
     };
 
     const handleMouseLeave = () => {
-      setMousePos({ x: 0, y: 0 });
+      targetX = 0;
+      targetY = 0;
+      leaving = true;
+      if (!rafId) rafId = requestAnimationFrame(flush);
     };
 
-    const el = containerRef.current;
-    if (el) {
-      el.addEventListener('mousemove', handleMouseMove, { passive: true });
-      el.addEventListener('mouseleave', handleMouseLeave);
-    }
+    el.addEventListener('pointermove', handleMouseMove, { passive: true });
+    el.addEventListener('pointerleave', handleMouseLeave, { passive: true });
 
     return () => {
-      if (el) {
-        el.removeEventListener('mousemove', handleMouseMove);
-        el.removeEventListener('mouseleave', handleMouseLeave);
-      }
+      if (rafId) cancelAnimationFrame(rafId);
+      el.removeEventListener('pointermove', handleMouseMove);
+      el.removeEventListener('pointerleave', handleMouseLeave);
     };
   }, [prefersReducedMotion]);
-
-  // Multi-plane 3D mouse parallax transforms
-  const rotX = prefersReducedMotion ? 0 : -mousePos.y * 7;
-  const rotY = prefersReducedMotion ? 0 : mousePos.x * 9;
-  const rotZ = prefersReducedMotion ? -2.5 : -2.5 + mousePos.x * 1.5;
 
   const marqueeItems = [0, 1, 2, 3];
 
@@ -59,19 +99,24 @@ export default function HeroReference() {
         <span>KOLHAPUR, INDIA</span>
       </div>
 
+      {/* Target Role & Graduation Banner near Name (visible above the fold on mobile) */}
+      <div className="relative z-30 w-full max-w-7xl mx-auto flex justify-center pt-3">
+        <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 border border-black/15 shadow-sm text-center">
+          <span className="w-2 h-2 rounded-full bg-[#C8705D] flex-shrink-0" aria-hidden="true" />
+          <span className="text-[11px] sm:text-xs md:text-sm font-space font-semibold tracking-tight text-[#18181B]">
+            Full-Stack Web Developer with AI &middot; Class of June 2027
+          </span>
+        </div>
+      </div>
+
       {/* Main 3D Layered Stage */}
       <div className="relative flex-1 flex items-end justify-center w-full max-w-7xl mx-auto overflow-visible">
         {/* LAYER 0 (Deepest Plane): Oversized Layered Background Typography with Inverse 3D Parallax */}
         <div
+          ref={layer0Ref}
           aria-hidden="true"
-          className={`absolute inset-y-0 -inset-x-[8vw] flex flex-col justify-center gap-3 sm:gap-5 pointer-events-none z-0 preserve-3d ${
-            prefersReducedMotion ? '' : 'transition-transform duration-300 ease-out'
-          }`}
-          style={{
-            transform: prefersReducedMotion
-              ? 'translate3d(0px, 0px, -80px)'
-              : `translate3d(${-mousePos.x * 24}px, ${-mousePos.y * 14}px, -80px) rotateX(${rotX * 0.55}deg) rotateY(${rotY * 0.55}deg)`,
-          }}
+          className="absolute inset-y-0 -inset-x-[8vw] flex flex-col justify-center gap-3 sm:gap-5 pointer-events-none z-0 preserve-3d will-change-transform"
+          style={{ transform: 'translate3d(0px, 0px, -80px)' }}
         >
           {/* Upper Oversized Outlined Counter-Scrolling Marquee */}
           <div className="w-full overflow-hidden opacity-90">
@@ -112,15 +157,10 @@ export default function HeroReference() {
 
         {/* LAYER 1 (Mid-Plane): Interactive 3D Name Marquee */}
         <div
+          ref={layer1Ref}
           aria-hidden="true"
-          className={`absolute left-1/2 bottom-[155px] sm:bottom-[195px] md:bottom-[235px] lg:bottom-[265px] xl:bottom-[295px] flex items-center w-[115vw] pointer-events-none z-10 preserve-3d ${
-            prefersReducedMotion ? '' : 'transition-transform duration-200 ease-out'
-          }`}
-          style={{
-            transform: prefersReducedMotion
-              ? `translateX(-50%) rotateZ(${rotZ}deg)`
-              : `translateX(-50%) translate3d(${-mousePos.x * 8}px, ${-mousePos.y * 6}px, 0px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`,
-          }}
+          className="absolute left-1/2 bottom-[155px] sm:bottom-[195px] md:bottom-[235px] lg:bottom-[265px] xl:bottom-[295px] flex items-center w-[115vw] pointer-events-none z-10 preserve-3d will-change-transform"
+          style={{ transform: 'translateX(-50%) rotateZ(-2.5deg)' }}
         >
           <div className="w-full overflow-hidden py-4">
             <div className={prefersReducedMotion ? 'flex justify-center items-center' : 'animate-marquee items-center'}>
@@ -146,18 +186,13 @@ export default function HeroReference() {
         {/* LAYER 2 (Foreground Plane): Strictly Centered Baseline Portrait with Forward 3D Parallax */}
         <div className="relative z-20 flex items-end justify-center w-full pointer-events-none">
           <img
+            ref={portraitRef}
             src="/hero-portrait.webp"
             alt="Shashank Kalwa"
             width={547}
             height={1002}
             fetchpriority="high"
-            className="h-[340px] sm:h-[410px] md:h-[520px] lg:h-[580px] xl:h-[640px] max-h-[64vh] md:max-h-[71vh] w-auto object-contain object-bottom drop-shadow-[0_22px_40px_rgba(0,0,0,0.28)]"
-            style={{
-              transform: prefersReducedMotion
-                ? 'none'
-                : `translate3d(${mousePos.x * 16}px, ${mousePos.y * 6}px, 50px)`,
-              transition: prefersReducedMotion ? 'none' : 'transform 0.15s ease-out',
-            }}
+            className="h-[340px] sm:h-[410px] md:h-[520px] lg:h-[580px] xl:h-[640px] max-h-[64vh] md:max-h-[71vh] w-auto object-contain object-bottom drop-shadow-[0_22px_40px_rgba(0,0,0,0.28)] will-change-transform"
           />
         </div>
       </div>
